@@ -1,0 +1,1 @@
+alert('Hello from hello2.js');
