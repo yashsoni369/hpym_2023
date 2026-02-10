@@ -3,6 +3,7 @@ import { Validators, FormBuilder } from '@angular/forms';
 import { interval } from 'rxjs';
 import { map, shareReplay, tap } from 'rxjs/operators';
 import { RegisterationService } from '../services/registeration.service';
+import { EventService } from '../services/event.service';
 import { NgxCaptureService } from 'ngx-capture';
 import { Title } from '@angular/platform-browser';
 declare var bootstrap: any;
@@ -30,6 +31,7 @@ export class RegisterComponent implements OnInit {
     sabha: [null, Validators.required],
     isNew: [false, Validators.required],
     samparkId: [null],
+    eventId: [null],
   });
 
   autoCompleteMobileList = [];
@@ -45,10 +47,12 @@ export class RegisterComponent implements OnInit {
   sabhaList = [];
   successData = {};
   loading = false;
+  publishedEvents: any[] = [];
   @ViewChild('mobAutoSelector') refAutoSelector;
 
   constructor(private fb: FormBuilder,
     private service: RegisterationService,
+    private eventService: EventService,
     private captureService: NgxCaptureService,
     private titleService:Title
   ) {
@@ -69,9 +73,19 @@ export class RegisterComponent implements OnInit {
     //       m.show();
    
     this.getSabhaList();
+    this.loadPublishedEvents();
     // var m = new bootstrap.Modal(document.getElementById('successModal'), {});
     // m.show();
 
+  }
+
+  loadPublishedEvents() {
+    this.eventService.getPublishedEvents().subscribe(
+      (res: any) => {
+        this.publishedEvents = res.data;
+      },
+      err => { }
+    );
   }
 
   getSabhaList() {
@@ -145,6 +159,7 @@ export class RegisterComponent implements OnInit {
       formBody['Sabha'] = this.formModel.get('sabha').value
       formBody['isNew'] = formValue.isNew
       formBody['samparkId'] = formValue.samparkId
+      formBody['eventId'] = formValue.eventId
       formBody['Birth Date'] = formValue.dob.split('-').reverse().join('-');
 
       console.log(formBody);

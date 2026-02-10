@@ -208,6 +208,20 @@
                                         </div> -->
 
 
+                                    <div class="row" *ngIf="publishedEvents.length > 0">
+                                        <div class="col-md-6 col-sm-6 mb-4">
+                                            <div class="form-outline">
+                                                <label class="form-label">Select Event</label>
+                                                <select class="form-select" formControlName="eventId">
+                                                    <option [value]="null">-- Select Event (Optional) --</option>
+                                                    <option *ngFor="let evt of publishedEvents" [value]="evt._id">
+                                                        {{evt.name}} - {{evt.date | date:'mediumDate'}}
+                                                    </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="d-flex justify-content-end pt-3">
                                         <button type="button" class="btn btn-light btn-lg me-2" (click)="reset()">Reset
                                             all</button>

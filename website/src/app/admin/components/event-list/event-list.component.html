@@ -1,0 +1,104 @@
+<app-spinner *ngIf="loading"></app-spinner>
+<div class="container-fluid mt-3" *ngIf="!loading">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Event Management</h5>
+        <button class="btn btn-primary" (click)="navigateToCreate()">Create New Event</button>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Filter by Status</label>
+                    <select class="form-select form-select-sm" [(ngModel)]="filterStatus"
+                        (change)="onFilterChange()">
+                        <option value="">All Statuses</option>
+                        <option value="Draft">Draft</option>
+                        <option value="Published">Published</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Filter by Category</label>
+                    <select class="form-select form-select-sm" [(ngModel)]="filterCategory"
+                        (change)="onFilterChange()">
+                        <option value="">All Categories</option>
+                        <option value="Mahotsav">Mahotsav</option>
+                        <option value="Sabha">Sabha</option>
+                        <option value="Shibir">Shibir</option>
+                        <option value="Seminar">Seminar</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Capacity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let event of events; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>
+                                <a class="text-decoration-none" style="cursor: pointer;"
+                                    (click)="navigateToDetail(event._id)">
+                                    {{event.name}}
+                                </a>
+                            </td>
+                            <td>{{event.date | date:'mediumDate'}}</td>
+                            <td>{{event.location}}</td>
+                            <td><span class="badge" [ngClass]="getCategoryBadgeClass(event.category)">{{event.category}}</span></td>
+                            <td><span class="badge" [ngClass]="getStatusBadgeClass(event.status)">{{event.status}}</span></td>
+                            <td>{{event.maxCapacity > 0 ? event.maxCapacity : 'Unlimited'}}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-info me-1" (click)="navigateToDetail(event._id)">View</button>
+                                <button class="btn btn-sm btn-outline-warning me-1" (click)="navigateToEdit(event._id)">Edit</button>
+                                <button class="btn btn-sm btn-outline-danger" (click)="confirmDelete(event)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr *ngIf="events.length === 0">
+                            <td colspan="8" class="text-center text-muted py-4">No events found. Create your first event!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteEventModal" data-bs-backdrop="static" data-bs-keyboard="false"
+    aria-labelledby="deleteEventModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Delete Confirmation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete the event <b>{{toDeleteEvent?.name}}</b>?<br>
+                <span class="text-danger">This action cannot be undone.</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-bs-dismiss="modal" aria-label="Close" class="btn btn-info">Close</button>
+                <button type="button" (click)="deleteEvent()" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>

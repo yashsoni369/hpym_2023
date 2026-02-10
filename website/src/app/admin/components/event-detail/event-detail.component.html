@@ -1,0 +1,104 @@
+<app-spinner *ngIf="loading"></app-spinner>
+<div class="container mt-3" *ngIf="!loading && event">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Event Details</h5>
+        <div>
+            <button class="btn btn-outline-warning btn-sm me-2" (click)="navigateToEdit()">Edit</button>
+            <button class="btn btn-outline-secondary btn-sm" (click)="goBack()">Back to Events</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h4 class="card-title">{{event.name}}</h4>
+                    <div class="mb-2">
+                        <span class="badge me-2" [ngClass]="getStatusBadgeClass(event.status)">{{event.status}}</span>
+                        <span class="badge" [ngClass]="getCategoryBadgeClass(event.category)">{{event.category}}</span>
+                    </div>
+                    <hr>
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Date</div>
+                        <div class="col-sm-9">{{event.date | date:'fullDate'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Location</div>
+                        <div class="col-sm-9">{{event.location}}</div>
+                    </div>
+                    <div class="row mb-2" *ngIf="event.organizer">
+                        <div class="col-sm-3 text-muted">Organizer</div>
+                        <div class="col-sm-9">{{event.organizer}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Capacity</div>
+                        <div class="col-sm-9">{{event.maxCapacity > 0 ? event.maxCapacity : 'Unlimited'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Active</div>
+                        <div class="col-sm-9">{{event.isActive ? 'Yes' : 'No'}}</div>
+                    </div>
+                    <div class="row mb-2" *ngIf="event.description">
+                        <div class="col-sm-3 text-muted">Description</div>
+                        <div class="col-sm-9">{{event.description}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Created</div>
+                        <div class="col-sm-9">{{event.createdAt | date:'medium'}}</div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-3 text-muted">Last Updated</div>
+                        <div class="col-sm-9">{{event.updatedAt | date:'medium'}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body text-center">
+                    <h6 class="card-title text-muted">Registration Stats</h6>
+                    <hr>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <p class="text-muted mb-0">Total</p>
+                            <h3>{{stats?.totalRegistrations || 0}}</h3>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <p class="text-muted mb-0">Seva</p>
+                            <h3>{{stats?.totalSeva || 0}}</h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <p class="text-muted mb-0">New</p>
+                            <h4 class="text-success">{{stats?.newMembers || 0}}</h4>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <p class="text-muted mb-0">Existing</p>
+                            <h4 class="text-primary">{{stats?.existingMembers || 0}}</h4>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6 class="text-muted">Transport</h6>
+                    <div class="row">
+                        <div class="col-6">
+                            <p class="text-muted mb-0">By Bus</p>
+                            <h4>{{stats?.byBus || 0}}</h4>
+                        </div>
+                        <div class="col-6">
+                            <p class="text-muted mb-0">By Self</p>
+                            <h4>{{stats?.bySelf || 0}}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-3" *ngIf="!loading && !event">
+    <div class="alert alert-warning">
+        Event not found. <a class="alert-link" style="cursor: pointer;" (click)="goBack()">Go back to events list</a>.
+    </div>
+</div>
