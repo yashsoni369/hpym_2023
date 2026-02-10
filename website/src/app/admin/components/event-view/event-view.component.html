@@ -1,0 +1,293 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+    <div class="col-12">
+      <!-- Loading Spinner -->
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Event Details -->
+      <div *ngIf="!loading && event" class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h4 class="mb-0">Event Details</h4>
+          <div>
+            <button class="btn btn-primary me-2" (click)="editEvent()">
+              <i class="fa fa-pencil"></i> Edit
+            </button>
+            <button class="btn btn-secondary" (click)="goBack()">
+              <i class="fa fa-arrow-left"></i> Back
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!-- Status and Actions -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <h5>{{ event.title }}</h5>
+              <span [class]="getStatusBadgeClass(event.status)" class="fs-6">
+                {{ event.status }}
+              </span>
+            </div>
+            <div class="col-md-6 text-end">
+              <div class="btn-group" role="group">
+                <button type="button" class="btn btn-sm btn-outline-secondary"
+                  (click)="updateStatus('Draft')" [disabled]="event.status === 'Draft'">
+                  Draft
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-success"
+                  (click)="updateStatus('Published')" [disabled]="event.status === 'Published'">
+                  Published
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-info"
+                  (click)="updateStatus('Completed')" [disabled]="event.status === 'Completed'">
+                  Completed
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                  (click)="updateStatus('Cancelled')" [disabled]="event.status === 'Cancelled'">
+                  Cancelled
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Basic Information -->
+          <div class="row mb-3">
+            <div class="col-12">
+              <h6 class="section-title">Basic Information</h6>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="detail-item">
+                <strong>Event Type:</strong>
+                <span>{{ event.eventType }}</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="detail-item">
+                <strong>Target Audience:</strong>
+                <span>{{ event.targetAudience }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3" *ngIf="event.description">
+            <div class="col-12">
+              <div class="detail-item">
+                <strong>Description:</strong>
+                <p class="mt-2">{{ event.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Date & Time -->
+          <div class="row mb-3">
+            <div class="col-12">
+              <h6 class="section-title">Date & Time</h6>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <div class="detail-item">
+                <strong>Event Date:</strong>
+                <span>{{ formatDate(event.eventDate) }}</span>
+              </div>
+            </div>
+            <div class="col-md-4" *ngIf="event.eventEndDate">
+              <div class="detail-item">
+                <strong>Event End Date:</strong>
+                <span>{{ formatDate(event.eventEndDate) }}</span>
+              </div>
+            </div>
+            <div class="col-md-4" *ngIf="event.registrationDeadline">
+              <div class="detail-item">
+                <strong>Registration Deadline:</strong>
+                <span>{{ formatDate(event.registrationDeadline) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Information -->
+          <div class="row mb-3" *ngIf="event.location || event.venue || event.address">
+            <div class="col-12">
+              <h6 class="section-title">Location</h6>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6" *ngIf="event.location">
+              <div class="detail-item">
+                <strong>Location:</strong>
+                <span>{{ event.location }}</span>
+              </div>
+            </div>
+            <div class="col-md-6" *ngIf="event.venue">
+              <div class="detail-item">
+                <strong>Venue:</strong>
+                <span>{{ event.venue }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3" *ngIf="event.address">
+            <div class="col-12">
+              <div class="detail-item">
+                <strong>Address:</strong>
+                <span>{{ event.address }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6" *ngIf="event.city">
+              <div class="detail-item">
+                <strong>City:</strong>
+                <span>{{ event.city }}</span>
+              </div>
+            </div>
+            <div class="col-md-6" *ngIf="event.pinCode">
+              <div class="detail-item">
+                <strong>Pin Code:</strong>
+                <span>{{ event.pinCode }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registration Details -->
+          <div class="row mb-3">
+            <div class="col-12">
+              <h6 class="section-title">Registration Details</h6>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <div class="detail-item">
+                <strong>Registration Required:</strong>
+                <span class="badge" [ngClass]="event.registrationRequired ? 'bg-success' : 'bg-secondary'">
+                  {{ event.registrationRequired ? 'Yes' : 'No' }}
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4" *ngIf="event.maxCapacity > 0">
+              <div class="detail-item">
+                <strong>Max Capacity:</strong>
+                <span>{{ event.maxCapacity }}</span>
+              </div>
+            </div>
+            <div class="col-md-4" *ngIf="event.registrationFee > 0">
+              <div class="detail-item">
+                <strong>Registration Fee:</strong>
+                <span>₹{{ event.registrationFee }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="row mb-3" *ngIf="event.contactPerson || event.contactMobile || event.contactEmail">
+            <div class="col-12">
+              <h6 class="section-title">Contact Information</h6>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-4" *ngIf="event.contactPerson">
+              <div class="detail-item">
+                <strong>Contact Person:</strong>
+                <span>{{ event.contactPerson }}</span>
+              </div>
+            </div>
+            <div class="col-md-4" *ngIf="event.contactMobile">
+              <div class="detail-item">
+                <strong>Contact Mobile:</strong>
+                <span>{{ event.contactMobile }}</span>
+              </div>
+            </div>
+            <div class="col-md-4" *ngIf="event.contactEmail">
+              <div class="detail-item">
+                <strong>Contact Email:</strong>
+                <span>{{ event.contactEmail }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional Information -->
+          <div class="row mb-3" *ngIf="event.sabhaName || event.mandalName">
+            <div class="col-12">
+              <h6 class="section-title">Sabha/Mandal Details</h6>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6" *ngIf="event.sabhaName">
+              <div class="detail-item">
+                <strong>Sabha Name:</strong>
+                <span>{{ event.sabhaName }}</span>
+              </div>
+            </div>
+            <div class="col-md-6" *ngIf="event.mandalName">
+              <div class="detail-item">
+                <strong>Mandal Name:</strong>
+                <span>{{ event.mandalName }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3" *ngIf="event.imageUrl">
+            <div class="col-12">
+              <div class="detail-item">
+                <strong>Event Image:</strong>
+                <div class="mt-2">
+                  <img [src]="event.imageUrl" alt="Event Image" class="img-thumbnail" style="max-width: 400px;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3" *ngIf="event.additionalDetails">
+            <div class="col-12">
+              <div class="detail-item">
+                <strong>Additional Details:</strong>
+                <p class="mt-2">{{ event.additionalDetails }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Information -->
+          <div class="row mb-3">
+            <div class="col-12">
+              <h6 class="section-title">System Information</h6>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-4">
+              <div class="detail-item">
+                <strong>Active:</strong>
+                <span class="badge" [ngClass]="event.isActive ? 'bg-success' : 'bg-danger'">
+                  {{ event.isActive ? 'Yes' : 'No' }}
+                </span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="detail-item">
+                <strong>Created At:</strong>
+                <span>{{ formatDateTime(event.createdAt) }}</span>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="detail-item">
+                <strong>Updated At:</strong>
+                <span>{{ formatDateTime(event.updatedAt) }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
