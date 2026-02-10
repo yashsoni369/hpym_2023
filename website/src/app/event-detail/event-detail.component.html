@@ -1,0 +1,111 @@
+<app-spinner *ngIf="loading"></app-spinner>
+
+<div class="container py-4" *ngIf="event">
+  <h3 class="mb-1">{{ event.name }}</h3>
+  <div class="text-muted mb-3">
+    <span *ngIf="event.location">{{ event.location }} · </span>
+    <span>{{ event.startAt | date: 'medium' }}</span>
+  </div>
+  <p *ngIf="event.description">{{ event.description }}</p>
+
+  <div class="alert alert-warning" *ngIf="!event.registrationOpen" role="alert">
+    Registrations are closed.
+  </div>
+
+  <div class="card" *ngIf="event.registrationOpen">
+    <div class="card-body">
+      <h5 class="card-title">Register</h5>
+
+      <form [formGroup]="formModel" (submit)="submit()">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">First Name</label>
+            <input class="form-control" formControlName="firstName" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Middle Name</label>
+            <input class="form-control" formControlName="middleName" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" formControlName="lastName" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Mobile No</label>
+            <input class="form-control" formControlName="mobileNo" maxlength="10" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Gender</label>
+            <select class="form-select" formControlName="gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">DOB</label>
+            <input class="form-control" type="date" formControlName="dob" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Transport</label>
+            <select class="form-select" formControlName="transport">
+              <option value="Bus">Bus</option>
+              <option value="Self">Self</option>
+            </select>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Sabha</label>
+            <input class="form-control" formControlName="sabha" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Seva</label>
+            <input class="form-control" type="number" formControlName="seva" />
+          </div>
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" formControlName="isNew" id="isNew" />
+          <label class="form-check-label" for="isNew">New Member</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="loading">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4" *ngIf="!event && errorMsg">
+  <div class="alert alert-danger" role="alert">
+    {{ errorMsg }}
+  </div>
+</div>
+
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Success</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">{{ successMsg }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="errorModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Error</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">{{ errorMsg }}</div>
+    </div>
+  </div>
+</div>
+

@@ -3,11 +3,11 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve --port 4100",
-    "build": "ng build",
-    "build:prod": "ng build -c=production --aot --build-optimizer --delete-output-path",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "start": "NODE_OPTIONS=--openssl-legacy-provider ng serve --port 4100",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider ng build",
+    "build:prod": "NODE_OPTIONS=--openssl-legacy-provider ng build -c=production --aot --build-optimizer --delete-output-path",
+    "watch": "NODE_OPTIONS=--openssl-legacy-provider ng build --watch --configuration development",
+    "test": "NODE_OPTIONS=--openssl-legacy-provider ng test"
   },
   "private": true,
   "dependencies": {
