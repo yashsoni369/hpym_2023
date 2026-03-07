@@ -11,7 +11,13 @@ const logger = require('./utility/logger');
 const app = express();
 const port = 3001;
 
-app.use(cors());
+// Configure CORS with specific options
+const corsOptions = {
+    origin: '*',
+    optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));
 app.use(bodyParser.urlencoded({
     extended: true
 }));

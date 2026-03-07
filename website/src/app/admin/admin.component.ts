@@ -7,9 +7,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AdminComponent implements OnInit {
 
+  // Admin dashboard component - Feature Branch Version
+  title = 'Admin Dashboard v2';
+
   constructor() { }
 
   ngOnInit(): void {
+    console.log('Admin component initialized - feature branch');
   }
 
 }
