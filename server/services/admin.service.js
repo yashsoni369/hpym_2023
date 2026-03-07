@@ -7,6 +7,7 @@ const adminService = {};
 
 adminService.regsByMandal = async (req, res) => {
   try {
+    // Get registration statistics by Mandal - Main Branch Implementation
     var dash = await registerationModel.aggregate([
       {
         '$lookup': {

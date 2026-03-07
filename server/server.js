@@ -11,7 +11,11 @@ const logger = require('./utility/logger');
 const app = express();
 const port = 3001;
 
-app.use(cors());
+// Production CORS setup
+app.use(cors({
+    origin: 'https://production.example.com',
+    credentials: true
+}));
 app.use(bodyParser.urlencoded({
     extended: true
 }));

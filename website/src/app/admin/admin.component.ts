@@ -7,9 +7,13 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AdminComponent implements OnInit {
 
+  // Main branch admin component
+  pageTitle = 'Administration Panel';
+
   constructor() { }
 
   ngOnInit(): void {
+    console.log('Initializing admin panel from main branch');
   }
 
 }
